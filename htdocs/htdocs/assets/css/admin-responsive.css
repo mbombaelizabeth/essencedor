@@ -1,0 +1,201 @@
+/* ================================================================
+   Essence d'Or Admin — Mobile & Tablet Responsive Layer
+   Applied AFTER admin.css
+================================================================ */
+
+/* ── Touch targets ── */
+.btn, .sb-link, .tbl tbody tr { min-height: 40px; }
+.form-ctrl { min-height: 42px; font-size: 16px !important; }
+
+/* ── Toast placement ── */
+.toast-wrap { left: 12px; right: 12px; bottom: 16px; }
+.toast { max-width: 100%; }
+
+/* ── Modals — bottom sheet on mobile ── */
+.modal-back {
+  padding: 0;
+  align-items: flex-end;
+}
+.modal {
+  border-radius: 14px 14px 0 0;
+  max-width: 100%;
+  max-height: 90svh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.modal::before {
+  content: '';
+  display: block;
+  width: 36px; height: 4px;
+  border-radius: 2px;
+  background: rgba(201,168,76,0.2);
+  margin: -8px auto 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLET — 641px to 1024px
+═══════════════════════════════════════════════════════════════ */
+@media (min-width: 641px) and (max-width: 1024px) {
+  :root { --sb-w: 200px; --tb-h: 48px; }
+
+  .sidebar { width: var(--sb-w); }
+  .admin-main { margin-left: var(--sb-w); }
+
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .sc-val { font-size: 1.5rem; }
+
+  /* Condensed table */
+  .tbl thead th { padding: 7px 10px; font-size: 0.58rem; }
+  .tbl tbody td { padding: 8px 10px; font-size: 0.74rem; }
+
+  .page-body { padding: 18px; }
+
+  /* Modal centred on tablet */
+  .modal-back { align-items: center; padding: 16px; }
+  .modal { border-radius: 6px; max-width: 480px; }
+  .modal::before { display: none; }
+
+  /* Hide less important table columns */
+  .tbl .hide-tablet { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE — ≤ 640px
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  :root { --sb-w: 260px; --tb-h: 48px; }
+
+  /* ── Sidebar hidden by default ── */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 200;
+    width: var(--sb-w);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.4);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  /* ── Sidebar backdrop ── */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 199;
+    backdrop-filter: blur(2px);
+  }
+  .sidebar-backdrop.open { display: block; }
+
+  /* ── Main takes full width ── */
+  .admin-main { margin-left: 0; }
+
+  /* ── Topbar ── */
+  .topbar { padding: 0 14px; height: var(--tb-h); }
+  .topbar-search { display: none; } /* hide search bar on mobile */
+  .topbar-title { font-size: 0.82rem; }
+
+  /* ── Page body ── */
+  .page-body { padding: 14px; }
+  .breadcrumb { font-size: 0.64rem; }
+
+  /* ── Stats — 2 col ── */
+  .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px; }
+  .sc-val { font-size: 1.4rem; }
+  .sc-label { font-size: 0.58rem; }
+
+  /* ── Page header row ── */
+  .page-hrow { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .page-hrow > * { width: 100%; }
+  .page-hrow .btn { width: auto; }
+
+  /* ── Filter bar scrollable ── */
+  .filter-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-bar .form-ctrl { flex-shrink: 0; min-width: 120px; }
+
+  /* ── Cards side by side -> stack ── */
+  [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Tables — horizontally scrollable ── */
+  .card { overflow: hidden; }
+  [style*="overflow-x:auto"],
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  .tbl { min-width: 600px; font-size: 0.72rem; }
+  .tbl thead th { padding: 7px 8px; font-size: 0.57rem; white-space: nowrap; }
+  .tbl tbody td { padding: 8px 8px; }
+
+  /* Hide non-essential columns on mobile */
+  .tbl .hide-mobile { display: none !important; }
+
+  /* ── Buttons in table ── */
+  .btn-xs { padding: 4px 7px; font-size: 0.62rem; min-height: 30px; }
+
+  /* ── Forms ── */
+  .form-group { margin-bottom: 12px; }
+  [style*="grid-template-columns:1fr 1fr;gap:12px"] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* ── Perm grid ── */
+  .perm-grid { grid-template-columns: 1fr; }
+
+  /* ── Inline selects ── */
+  .inline-sel { width: 100%; max-width: 140px; font-size: 0.7rem; }
+
+  /* ── Roles page ── */
+  [style*="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Modals full sheet ── */
+  .modal { padding: 20px 16px 32px; }
+
+  /* ── Avatar adjustments ── */
+  .sb-user { padding: 6px; }
+  .sb-uname { font-size: 0.74rem; }
+
+  /* ── Reports date filter ── */
+  [style*="display:flex;gap:8px;align-items:flex-end"] {
+    flex-wrap: wrap !important;
+  }
+  [style*="display:flex;gap:8px;align-items:flex-end"] input[type="date"] {
+    width: calc(50% - 8px);
+  }
+}
+
+/* ── Very small admin screens ── */
+@media (max-width: 360px) {
+  .stats-row { grid-template-columns: 1fr; }
+  .sc-val { font-size: 1.3rem; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+  .modal { transition: none; }
+  .toast { animation: none; }
+}
+
+/* ── Touch hover removal ── */
+@media (hover: none) {
+  .sb-link:hover { background: none; color: var(--text-mid); }
+  .sb-link.active { background: rgba(201,168,76,0.12); color: var(--gold); }
+  .btn:hover { opacity: 0.9; }
+  .tbl tbody tr:hover td { background: none; }
+}
+
+/* ── Safe area insets (notch/home bar) ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .page-body { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
