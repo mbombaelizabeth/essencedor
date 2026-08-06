@@ -166,9 +166,9 @@ if (!empty($_GET['paid'])): ?>
         <?php endif; ?>
         <div style="font-size:0.72rem; margin-top:6px;">
           <?php if ($s['status'] === 'escrow'): ?>
-            <span style="color:var(--gold);">✓ Payment confirmed — dispatch the item and share tracking via messages.</span>
+            <span style="color:var(--gold);"> Payment confirmed — dispatch the item and share tracking via messages.</span>
           <?php else: ?>
-            <span style="color:var(--warn);">⏳ Awaiting payment confirmation from PayFast.</span>
+            <span style="color:var(--warn);"> Awaiting payment confirmation from PayFast.</span>
           <?php endif; ?>
         </div>
       </div>
